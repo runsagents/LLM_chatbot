@@ -1,3 +1,5 @@
+> **Archived as history.** Built **June 2023** — GPT-4 + LangChain + Pinecone RAG over large PDF sets, back when "chat with your documents" had to be assembled by hand and RAG wasn't yet a word everyone knew. Started from [mayooear's gpt4-pdf-chatbot template](https://github.com/mayooear) and adapted for my own document sets. Kept as a receipt of the early-RAG era.
+
 
 # GPT-4-Driven Chatbot for Handling Large/Many PDFs
 
