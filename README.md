@@ -1,8 +1,8 @@
 # PDF question answering with GPT-4
 
-[August 2023 source](https://github.com/runsagents/LLM_chatbot/tree/35b8f4e7d0a7dd6eb114379fa09fa786fe508deb) · [Original setup notes](https://github.com/runsagents/LLM_chatbot/blob/fb62d749dc928b211d2edfb8ece6b1e6ff343d23/README.md)
+[August 2023 source](https://github.com/runsagents/LLM_chatbot/tree/35b8f4e7d0a7dd6eb114379fa09fa786fe508deb) · [Setup notes](https://github.com/runsagents/LLM_chatbot/blob/fb62d749dc928b211d2edfb8ece6b1e6ff343d23/README.md)
 
-I wanted to ask follow-up questions across several PDFs and check what the model had read. I adapted [mayooear’s PDF chatbot](https://github.com/mayooear/ai-pdf-chatbot-langchain/tree/66d183f6b207fa1d92153a430c620c58b01e9b1c) for my documents. I configured GPT-4 and changed the prompt to suggest three follow-up questions based on the retrieved text.
+I wanted to ask one question across several PDFs and check the answer without searching each file by hand. I [changed the prompt](https://github.com/runsagents/LLM_chatbot/blob/35b8f4e7d0a7dd6eb114379fa09fa786fe508deb/utils/makechain.ts#L12-L28) so GPT-4 would suggest three follow-up questions based on the passages the app found.
 
 ## From a question to its sources
 
@@ -12,8 +12,12 @@ The app uses retrieval-augmented generation (RAG). It searches the documents fir
 2. [Resolve a follow-up](https://github.com/runsagents/LLM_chatbot/blob/35b8f4e7d0a7dd6eb114379fa09fa786fe508deb/utils/makechain.ts#L5-L38). LangChain uses the conversation history to turn the follow-up into a standalone question, retrieves relevant passages and sends them to GPT-4.
 3. [Inspect the evidence](https://github.com/runsagents/LLM_chatbot/blob/35b8f4e7d0a7dd6eb114379fa09fa786fe508deb/pages/index.tsx#L177-L204). Each source expands to show the passage and the file it came from.
 
-## A limitation of this version
+## What I could verify
 
-The [prompt](https://github.com/runsagents/LLM_chatbot/blob/35b8f4e7d0a7dd6eb114379fa09fa786fe508deb/utils/makechain.ts#L12-L20) lets the model give its own answer when the PDFs lack evidence. The source list shows what the system retrieved. A reader still needs to check whether those passages support the answer.
+I used the [bundled PDF loader](https://github.com/runsagents/LLM_chatbot/blob/35b8f4e7d0a7dd6eb114379fa09fa786fe508deb/utils/customPDFLoader.ts#L30-L47). It reads each PDF as a single document, so the app can show the passage and file name but can’t identify the page.
+
+The [prompt](https://github.com/runsagents/LLM_chatbot/blob/35b8f4e7d0a7dd6eb114379fa09fa786fe508deb/utils/makechain.ts#L12-L20) lets GPT-4 give its own answer when the PDFs lack evidence. I still have to check whether the listed passages support the answer.
 
 This archive preserves the 2023 implementation and dependencies. The original documents and Pinecone index are outside the repository.
+
+Adapted from [Mayo Oshin’s PDF chatbot](https://github.com/mayooear/ai-pdf-chatbot-langchain/tree/66d183f6b207fa1d92153a430c620c58b01e9b1c).
